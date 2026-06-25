@@ -317,3 +317,60 @@ img {
     transform: translateY(-3px);
     border-color: rgba(216, 180, 255, 0.4);
 }
+
+.idol-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* cada card com mais presença visual */
+.stat-card {
+    flex: 1;
+
+    background: rgba(28, 0, 40, 0.65);
+    border: 1px solid rgba(216, 180, 255, 0.25);
+
+    border-radius: 18px;
+    padding: 18px;
+
+    text-align: center;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+
+    transition: 0.2s ease;
+}
+
+/* hover mais “idol UI” */
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(216, 180, 255, 0.5);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.5);
+}
+
+/* número destaque */
+.stat-card h3 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* label */
+.stat-card small {
+    color: #c7a6ff;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+/* mobile responsivo */
+@media (max-width: 768px) {
+    .idol-stats {
+        flex-direction: column;
+    }
+}
