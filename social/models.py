@@ -7,9 +7,12 @@ import os
 
 class Perfil(models.Model):
     usuario = models.OneToOneField(User, on_delete=models.CASCADE)
-    bias = models.CharField(max_length=100)
-    musica_favorita = models.CharField(max_length=100)
-    bio = models.TextField()
+
+    bias = models.CharField(max_length=100, blank=True)
+    musica_favorita = models.CharField(max_length=100, blank=True)
+    bio = models.TextField(blank=True)
+
+    foto = models.ImageField(upload_to='perfis/', blank=True, null=True)
 
     class Meta:
         verbose_name = "Perfil"
@@ -17,7 +20,6 @@ class Perfil(models.Model):
 
     def __str__(self):
         return self.usuario.username
-
 
 
 def upload_post_image(instance, filename):
@@ -66,13 +68,24 @@ class Comentario(models.Model):
         on_delete=models.CASCADE,
         related_name='comentarios'
     )
+
     autor = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
         related_name='comentarios'
     )
+
     texto = models.TextField()
     data = models.DateTimeField(auto_now_add=True)
+
+    # resposta (reply)
+    parent = models.ForeignKey(
+        'self',
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name='respostas'
+    )
 
     class Meta:
         verbose_name = "Comentário"
@@ -80,8 +93,7 @@ class Comentario(models.Model):
         ordering = ['data']
 
     def __str__(self):
-        return f"Comentário de {self.autor.username}"
-
+        return f"{self.autor.username}: {self.texto[:20]}"
 
 class Curtida(models.Model):
     usuario = models.ForeignKey(
@@ -107,3 +119,48 @@ class Curtida(models.Model):
 
     def __str__(self):
         return f"{self.usuario.username} curtiu"
+    
+class Seguidor(models.Model):
+    seguidor = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='seguindo'
+    )
+    seguindo = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='seguidores'
+    )
+    data = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('seguidor', 'seguindo')
+
+    def __str__(self):
+        return f"{self.seguidor.username} segue {self.seguindo.username}"
+    
+class CurtidaComentario(models.Model):
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE
+    )
+
+    comentario = models.ForeignKey(
+        Comentario,
+        on_delete=models.CASCADE,
+        related_name='curtidas'
+    )
+
+    class Meta:
+        verbose_name = "Curtida de Comentário"
+        verbose_name_plural = "Curtidas de Comentários"
+        constraints = [
+            models.UniqueConstraint(
+                fields=['usuario', 'comentario'],
+                name='unique_curtida_comentario'
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.usuario.username} curtiu um comentário"
+

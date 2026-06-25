@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="timeline-title">💜 BTS Comeback Timeline</h2>
+
+<div class="timeline">
+
+{% for postagem in postagens %}
+
+<div class="timeline-card" style="animation: fadeIn 0.4s ease;">
+
+    <!-- DATA -->
+    <div class="timeline-date">
+        {{ postagem.data_criacao|date:"d M" }}
+    </div>
+
+    <!-- CONTEÚDO -->
+    <div class="timeline-content">
+
+        <!-- HEADER -->
+        <div class="timeline-header">
+
+            <div class="user-info">
+
+                {% if postagem.autor.perfil and postagem.autor.perfil.foto %}
+                    <img src="{{ postagem.autor.perfil.foto.url }}" class="avatar-small">
+                {% else %}
+                    <div class="avatar-placeholder"></div>
+                {% endif %}
+
+                <div>
+                    <strong>{{ postagem.autor.username }}</strong><br>
+                    <small>{{ postagem.data_criacao }}</small>
+                </div>
+
+            </div>
+
+            {% if postagem.autor != user %}
+
+                {% if postagem.autor.id in seguindo %}
+                    <a href="{% url 'seguir_usuario' postagem.autor.id %}"
+                       class="btn btn-success btn-sm">
+                        ✔ Seguindo
+                    </a>
+                {% else %}
+                    <a href="{% url 'seguir_usuario' postagem.autor.id %}"
+                       class="btn btn-outline-light btn-sm">
+                        + Seguir
+                    </a>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+        <!-- POST -->
+        <p class="timeline-text">{{ postagem.conteudo }}</p>
+
+        {% if postagem.imagem %}
+            <img src="{{ postagem.imagem.url }}" class="timeline-media">
+        {% endif %}
+
+        {% if postagem.video %}
+            <video controls class="timeline-media">
+                <source src="{{ postagem.video.url }}">
+            </video>
+        {% endif %}
+
+        <!-- AÇÕES POST -->
+        <div class="timeline-actions">
+
+            <a href="{% url 'curtir_post' postagem.id %}"
+               class="btn btn-outline-light btn-sm">
+                ❤️ {{ postagem.curtidas.count }}
+            </a>
+
+            {% if postagem.autor == user %}
+
+                <a href="{% url 'editar_post' postagem.id %}"
+                   class="btn btn-warning btn-sm">
+                    Editar
+                </a>
+
+                <form method="post"
+                      action="{% url 'deletar_post' postagem.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-danger btn-sm">
+                        Excluir
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        <!-- COMENTAR -->
+        <form method="POST"
+              action="{% url 'comentar_post' postagem.id %}"
+              class="mt-3">
+
+            {% csrf_token %}
+
+            <input type="text"
+                   name="texto"
+                   class="form-control form-control-sm"
+                   placeholder="Escreva um comentário...">
+
+            <button class="btn btn-light btn-sm mt-2">
+                Comentar
+            </button>
+
+        </form>
+
+        <!-- COMENTÁRIOS -->
+        <div class="comments">
+
+            {% for comentario in postagem.comentarios.all %}
+
+                {% if not comentario.parent %}
+
+                <div class="comment-box">
+
+                    <!-- COMENTÁRIO PRINCIPAL -->
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+                            <strong>{{ comentario.autor.username }}</strong>
+                            {{ comentario.texto }}
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <a href="{% url 'curtir_comentario' comentario.id %}">
+                                ❤️ {{ comentario.curtidas.count }}
+                            </a>
+
+                            {% if comentario.autor == user %}
+                                <form method="post"
+                                      action="{% url 'deletar_comentario' comentario.id %}">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-danger">✖</button>
+                                </form>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- RESPOSTAS -->
+                    <div class="ms-4 mt-2">
+
+                        {% for resposta in comentario.respostas.all %}
+
+                            <div class="d-flex justify-content-between mb-1">
+
+                                <div>
+                                    <strong>{{ resposta.autor.username }}</strong>
+                                    {{ resposta.texto }}
+                                </div>
+
+                                <div class="d-flex gap-2">
+
+                                    <a href="{% url 'curtir_comentario' resposta.id %}">
+                                        ❤️ {{ resposta.curtidas.count }}
+                                    </a>
+
+                                    {% if resposta.autor == user %}
+                                        <form method="post"
+                                              action="{% url 'deletar_comentario' resposta.id %}">
+                                            {% csrf_token %}
+                                            <button class="btn btn-sm btn-danger">✖</button>
+                                        </form>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- RESPONDER -->
+                    <form method="POST"
+                          action="{% url 'comentar_post' postagem.id %}"
+                          class="mt-2">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="parent_id" value="{{ comentario.id }}">
+
+                        <input type="text"
+                               name="texto"
+                               class="form-control form-control-sm"
+                               placeholder="Responder comentário...">
+
+                        <button class="btn btn-light btn-sm mt-1">
+                            Responder
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+
+{% empty %}
+
+<div class="card p-4">
+    Nenhuma postagem encontrada.
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

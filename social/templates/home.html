@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="home-hero card p-4 text-center mb-4">
+
+    <h2>💜 BTSHub</h2>
+    <p class="hero-sub">
+        Uma comunidade feita para ARMYs acompanharem eras, posts e momentos como uma timeline de comeback.
+    </p>
+
+</div>
+
+<!-- BANNER PRINCIPAL -->
+<div class="home-banner mb-4">
+
+    <img src="{% static 'imagens/btsgrupo.jpg' %}"
+         class="img-fluid rounded">
+
+</div>
+
+<!-- GRID PRINCIPAL -->
+<div class="home-grid">
+
+    <!-- NOTÍCIAS -->
+    <div class="card p-4">
+
+        <h4>📰 Comeback News</h4>
+
+        <div class="home-item">
+            <strong>HYBE Updates</strong>
+            <p>Novos conteúdos visuais e teasers são esperados para próximas eras.</p>
+        </div>
+
+        <div class="home-item">
+            <strong>World Tour</strong>
+            <p>Rumores indicam novas datas internacionais sendo planejadas.</p>
+        </div>
+
+        <div class="home-item">
+            <strong>Billboard Impact</strong>
+            <p>Artistas do grupo continuam fortes nas paradas globais.</p>
+        </div>
+
+    </div>
+
+    <!-- CURIOSIDADES -->
+    <div class="card p-4">
+
+        <h4>✨ Idol Facts</h4>
+
+        <div class="home-item">
+            💜 BTS debutou em 2013 pela BigHit Entertainment (atual HYBE).
+        </div>
+
+        <div class="home-item">
+            💜 O fandom oficial é ARMY, considerado um dos mais fortes do mundo.
+        </div>
+
+        <div class="home-item">
+            💜 Muitos MV’s contam histórias conectadas como uma “timeline”.
+        </div>
+
+        <div class="home-item">
+            💜 O conceito de “eras” influencia moda, estética e narrativa dos álbuns.
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CTA -->
+<div class="card p-4 mt-4 text-center">
+
+    <h4>✨ Entre na comunidade</h4>
+    <p>Crie posts, siga idols e acompanhe a timeline de comeback.</p>
+
+    <a href="/feed/" class="btn btn-bts mt-2">
+        Ir para o Feed 💜
+    </a>
+
+</div>
+
+{% endblock %}

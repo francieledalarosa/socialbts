@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4 text-center">
+
+<h2>Excluir Conta 🗑</h2>
+
+<p class="mt-3">
+    Tem certeza que deseja excluir sua conta?
+</p>
+
+<p>
+    Esta ação é permanente e removerá seu perfil,
+    postagens, comentários e curtidas.
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            class="btn btn-danger">
+        Sim, excluir minha conta
+    </button>
+
+    <a href="{% url 'perfil' %}"
+       class="btn btn-outline-light">
+        Cancelar
+    </a>
+
+</form>
+
+
+</div>
+
+{% endblock %}

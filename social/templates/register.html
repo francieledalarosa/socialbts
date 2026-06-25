@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4 mx-auto" style="max-width: 400px;">
+
+    <h3 class="mb-3">Criar conta</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <div class="mb-2">
+        {{ form.username.label_tag }}
+        {{ form.username }}
+        {{ form.username.errors }}
+    </div>
+
+    <div class="mb-2">
+        {{ form.password1.label_tag }}
+        {{ form.password1 }}
+        {{ form.password1.errors }}
+    </div>
+
+    <div class="mt-2 p-2" style="font-size: 0.9rem; color: #d8b4ff;">
+    <strong>Regras da senha:</strong>
+    <ul style="margin-bottom: 0;">
+        <li>Mínimo de 8 caracteres</li>
+        <li>Não pode ser apenas números</li>
+        <li>Não pode ser uma senha comum</li>
+    </ul>
+</div>
+
+    <div class="mb-2">
+        {{ form.password2.label_tag }}
+        {{ form.password2 }}
+        {{ form.password2.errors }}
+    </div>
+
+    <button class="btn btn-primary w-100 mt-3" type="submit">
+        Criar conta
+    </button>
+
+</form>
+
+
+</div>
+
+{% endblock %}
